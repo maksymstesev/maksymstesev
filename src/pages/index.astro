@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import ContactLinks from '../components/ContactLinks.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Panel from '../components/Panel.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import Base from '../layouts/Base.astro';
 import { site, url } from '../site';
 
@@ -10,22 +12,34 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
 );
 ---
 
-<Base description={`Projects, background and contact details for ${site.name}, a computer science student.`}>
-  <section class="space-y-5">
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Hi, I'm {site.name}.</h1>
-    <p class="max-w-xl text-lg text-muted">
-      {site.tagline}. Placeholder: one or two sentences on what you like to build and the
-      internship you are looking for.
+<Base description={`Projects, background and contact details for ${site.name}, a computer science student.`} footerLinks={false}>
+  <section class="flex min-h-[min(84svh,860px)] flex-col justify-end pt-20 pb-[clamp(48px,8vh,96px)]">
+    <h1 class="title-xl">Hi, I'm {site.name}</h1>
+    <p class="lead mt-6 mb-3">
+      I'm a computer science student. A sentence on what I like to build, and the internship I'm
+      looking for, goes here.
     </p>
-    <ContactLinks />
+    <p class="flex flex-wrap gap-x-6">
+      <a class="link" href={url('/projects/')}>See my projects</a>
+      <a class="link" href={url('/contact/')}>Get in touch</a>
+    </p>
   </section>
-  <section class="mt-16">
-    <div class="mb-5 flex items-baseline justify-between gap-4">
-      <h2 class="text-2xl font-semibold">Featured projects</h2>
+  <section class="py-[clamp(40px,6vw,80px)]">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-x-6">
+      <h2 class="title-md">Projects</h2>
       <a class="link" href={url('/projects/')}>All projects</a>
     </div>
-    <ul class="grid gap-4 sm:grid-cols-2">
-      {featured.map((project) => <ProjectCard project={project} />)}
-    </ul>
+    <ProjectGrid projects={featured} />
+  </section>
+  <Panel heading="Outside of code">
+    <Placeholder>
+      A short story about me: where I'm from, what I do for fun, and what I'm reading or listening
+      to right now.
+    </Placeholder>
+    <a class="link" href={url('/about/')}>More about me</a>
+  </Panel>
+  <section class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pt-[clamp(56px,8vw,110px)]">
+    <h2 class="title-md">Say hello</h2>
+    <ContactLinks />
   </section>
 </Base>

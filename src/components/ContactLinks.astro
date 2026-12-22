@@ -8,10 +8,10 @@ const links = [
 ];
 ---
 
-<ul class="flex flex-wrap gap-x-6 gap-y-2">
+<ul class="flex flex-wrap gap-x-6">
   {
     links.map(({ label, href }) => (
-      <li>
+      <li class="flex min-h-11 items-center">
         {href ? (
           <a class="link" href={href}>{label}</a>
         ) : (

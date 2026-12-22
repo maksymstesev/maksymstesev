@@ -1,7 +1,7 @@
 {
   "name": "maksymstesev",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.10.0",
   "private": true,
   "engines": {
     "node": ">=22.23.4"
@@ -12,6 +12,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5"

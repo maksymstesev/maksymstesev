@@ -3,7 +3,8 @@ title: Project three
 summary: Placeholder. One sentence on what this project does and who it is for.
 tags: [Language, Framework]
 order: 3
-featured: false
+featured: true
+shape: arch
 ---
 
 ## The problem

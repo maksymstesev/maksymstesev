@@ -21,7 +21,12 @@ npm run dev
 
 ## Change the look
 
-Colors and fonts are set in `src/styles/global.css`.
+Colors and fonts are set in `src/styles/global.css`. The moving background is in `src/scripts/glow.ts`.
+
+## Versions
+
+Versions count up in steps of 0.01 from 0.10, and 1.00 marks the finished site.
+Each one is listed in `CHANGELOG.md` and has a Git tag, such as `v0.10`.
 
 ## Publishing
 

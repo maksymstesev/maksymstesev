@@ -1,0 +1,13 @@
+---
+/** A glass panel with its heading on the left and its content on the right. */
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<section class="glass grid gap-x-14 gap-y-5 p-[clamp(26px,4.5vw,60px)] md:grid-cols-[5fr_7fr]">
+  <h2 class="title-md">{heading}</h2>
+  <div class="lead space-y-4"><slot /></div>
+</section>

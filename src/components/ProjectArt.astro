@@ -1,0 +1,62 @@
+---
+/** A project's picture: its own image, or a drawn shape until it has one. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  class?: string;
+}
+
+const { project, class: className } = Astro.props;
+---
+
+<div class:list={['art', className]}>
+  {
+    project.image ? (
+      <Image src={project.image} alt="" widths={[480, 960, 1400]} sizes="(max-width: 760px) 100vw, 700px" />
+    ) : (
+      <span class={project.shape} />
+    )
+  }
+</div>
+
+<style>
+  .art {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #3a3a3a, #0e0e0e);
+  }
+  .art > * {
+    position: absolute;
+  }
+  img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .orb {
+    height: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    background: radial-gradient(circle at 34% 26%, #fff, #bdbdbd 24%, #4b4b4b 56%, #0c0c0c 82%);
+    box-shadow: 0 50px 70px -20px #000;
+  }
+  .fold {
+    inset: 0;
+    background: repeating-linear-gradient(100deg, #101010 0, #8f8f8f 38px, #ededed 52px, #2a2a2a 66px, #101010 84px);
+  }
+  .arch {
+    height: 170%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    left: 50%;
+    top: 20%;
+    translate: -50%;
+    background: radial-gradient(closest-side, #121212 38%, #e8e8e8 44%, #6a6a6a 66%, #1a1a1a 92%, transparent 100%);
+  }
+</style>

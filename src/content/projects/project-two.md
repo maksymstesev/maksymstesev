@@ -4,6 +4,7 @@ summary: Placeholder. One sentence on what this project does and who it is for.
 tags: [Language, Framework]
 order: 2
 featured: true
+shape: fold
 ---
 
 ## The problem

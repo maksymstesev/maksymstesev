@@ -1,4 +1,5 @@
 ---
+import Panel from '../components/Panel.astro';
 import Placeholder from '../components/Placeholder.astro';
 import Base from '../layouts/Base.astro';
 import { site, url } from '../site';
@@ -18,13 +19,12 @@ const sections = [
       <p class="text-muted">PDF download coming soon.</p>
     )
   }
-  <div class="mt-10 space-y-10">
+  <div class="mt-8 space-y-[18px]">
     {
       sections.map(({ heading, hint }) => (
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">{heading}</h2>
+        <Panel heading={heading}>
           <Placeholder>{hint}</Placeholder>
-        </section>
+        </Panel>
       ))
     }
   </div>

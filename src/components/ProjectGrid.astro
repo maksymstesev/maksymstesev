@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../site';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul>
+  {
+    projects.map(({ id, data }) => (
+      <li class="glass group relative flex flex-col overflow-hidden">
+        <ProjectArt project={data} class="min-h-44 flex-1" />
+        <div class="px-6 pt-5 pb-6">
+          <h3 class="text-2xl leading-tight font-medium tracking-tight">
+            <a
+              href={url(`/projects/${id}/`)}
+              class="decoration-1 underline-offset-[5px] group-hover:underline after:absolute after:inset-0"
+            >
+              {data.title}
+            </a>
+          </h3>
+          <p class="mt-1.5 text-muted">{data.summary}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* The first project is large, with the next two stacked beside it. */
+  ul {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  li:first-child {
+    min-height: 420px;
+  }
+  @media (min-width: 760px) {
+    ul {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    li {
+      grid-column: span 6;
+    }
+    li:first-child {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+    li:nth-child(2),
+    li:nth-child(3) {
+      grid-column: span 5;
+    }
+  }
+</style>
