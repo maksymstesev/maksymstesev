@@ -1,0 +1,28 @@
+---
+/** A flashing underscore, like a text cursor. Screen readers skip it. */
+---
+
+<span aria-hidden="true">_</span>
+
+<style>
+  span {
+    animation: blink 1.2s infinite;
+  }
+  /* Short fades keep it as soft as the glow behind it. */
+  @keyframes blink {
+    0%,
+    45%,
+    100% {
+      opacity: 1;
+    }
+    55%,
+    90% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      animation: none;
+    }
+  }
+</style>

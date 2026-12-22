@@ -38,7 +38,7 @@
 }
 
 @utility title-xl {
-  @apply text-[clamp(52px,9.4vw,122px)] leading-[0.95] font-medium tracking-[-0.055em] text-balance;
+  @apply text-[max(min(13vw,52px),min(9.4vw,122px))] leading-[0.95] font-medium tracking-[-0.055em] text-balance;
 }
 
 @utility title-lg {
