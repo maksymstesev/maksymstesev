@@ -6,6 +6,7 @@
   --page: light-dark(#ffffff, #111318);
   --ink: light-dark(#17191e, #eceef2);
   --muted: light-dark(#5b616e, #a2a9b8);
+  --line: light-dark(#dfe2e8, #2b2f39);
   --accent: light-dark(#2456d6, #8fb0ff);
 }
 
@@ -13,6 +14,31 @@
   --color-page: var(--page);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-line: var(--line);
   --color-accent: var(--accent);
   --font-sans: system-ui, sans-serif;
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-3xl px-6;
+}
+
+@utility link {
+  @apply text-accent underline underline-offset-4;
+}
+
+/* Text written in Markdown. */
+@utility prose {
+  & > * + * {
+    @apply mt-4;
+  }
+  & h2 {
+    @apply mt-10 text-xl font-semibold;
+  }
+  & ul {
+    @apply list-disc pl-5;
+  }
+  & a {
+    @apply link;
+  }
 }

@@ -1,0 +1,31 @@
+---
+import Placeholder from '../components/Placeholder.astro';
+import Base from '../layouts/Base.astro';
+import { site, url } from '../site';
+
+const sections = [
+  { heading: 'Education', hint: 'School, degree, expected graduation and relevant courses.' },
+  { heading: 'Experience', hint: 'Jobs, teaching, volunteering or clubs, newest first.' },
+  { heading: 'Skills', hint: 'Languages, frameworks and tools you are comfortable using.' },
+];
+---
+
+<Base title="Resume" description={`Education, experience and skills of ${site.name}.`}>
+  {
+    site.resumePdf ? (
+      <a class="link" href={url(`/${site.resumePdf}`)} download>Download as PDF</a>
+    ) : (
+      <p class="text-muted">PDF download coming soon.</p>
+    )
+  }
+  <div class="mt-10 space-y-10">
+    {
+      sections.map(({ heading, hint }) => (
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold">{heading}</h2>
+          <Placeholder>{hint}</Placeholder>
+        </section>
+      ))
+    }
+  </div>
+</Base>

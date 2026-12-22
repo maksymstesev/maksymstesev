@@ -1,0 +1,14 @@
+---
+import ContactLinks from '../components/ContactLinks.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="Contact" description={`How to reach ${site.name}.`}>
+  <div class="space-y-5">
+    <p class="text-lg text-muted">
+      Placeholder: what you would like to hear about, such as internships or project ideas.
+    </p>
+    <ContactLinks />
+  </div>
+</Base>

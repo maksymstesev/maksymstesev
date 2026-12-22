@@ -1,0 +1,23 @@
+---
+import { site } from '../site';
+
+const links = [
+  { label: 'Email', href: site.email && `mailto:${site.email}` },
+  { label: 'GitHub', href: site.github },
+  { label: 'LinkedIn', href: site.linkedin },
+];
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2">
+  {
+    links.map(({ label, href }) => (
+      <li>
+        {href ? (
+          <a class="link" href={href}>{label}</a>
+        ) : (
+          <span class="text-muted">{label} (coming soon)</span>
+        )}
+      </li>
+    ))
+  }
+</ul>

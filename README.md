@@ -13,6 +13,12 @@ npm run dev
 
 `npm run build` type-checks the code and builds the site into `dist/`.
 
+## Add your content
+
+- Name, email, LinkedIn and resume file: `src/site.ts`
+- Projects: one Markdown file each in `src/content/projects/`
+- Page text: `src/pages/`
+
 ## Change the look
 
 Colors and fonts are set in `src/styles/global.css`.

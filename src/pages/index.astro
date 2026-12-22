@@ -1,17 +1,31 @@
 ---
+import { getCollection } from 'astro:content';
+import ContactLinks from '../components/ContactLinks.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Base from '../layouts/Base.astro';
+import { site, url } from '../site';
+
+const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
-<Base title="Maks" description="Personal website of Maks, a computer science student.">
-  <main class="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 px-6">
-    <h1 class="text-4xl font-semibold tracking-tight">Maks</h1>
-    <p class="text-lg text-muted">
-      Computer science student. Projects and more are on the way.
+<Base description={`Projects, background and contact details for ${site.name}, a computer science student.`}>
+  <section class="space-y-5">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Hi, I'm {site.name}.</h1>
+    <p class="max-w-xl text-lg text-muted">
+      {site.tagline}. Placeholder: one or two sentences on what you like to build and the
+      internship you are looking for.
     </p>
-    <p>
-      <a class="text-accent underline underline-offset-4" href="https://github.com/maksymstesev">
-        GitHub
-      </a>
-    </p>
-  </main>
+    <ContactLinks />
+  </section>
+  <section class="mt-16">
+    <div class="mb-5 flex items-baseline justify-between gap-4">
+      <h2 class="text-2xl font-semibold">Featured projects</h2>
+      <a class="link" href={url('/projects/')}>All projects</a>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
 </Base>

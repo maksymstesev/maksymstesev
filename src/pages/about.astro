@@ -1,0 +1,18 @@
+---
+import Placeholder from '../components/Placeholder.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="About" description={`Who ${site.name} is, in and out of code.`}>
+  <div class="space-y-10">
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Background</h2>
+      <Placeholder>What you study, how you got into programming and what you want to work on.</Placeholder>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Outside of code</h2>
+      <Placeholder>Hobbies, places, music, photos: whatever feels like you.</Placeholder>
+    </section>
+  </div>
+</Base>

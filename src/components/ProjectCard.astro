@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<li class="relative rounded-lg border border-line p-5 hover:border-accent">
+  <h3 class="text-lg font-semibold">
+    <a href={url(`/projects/${id}/`)} class="after:absolute after:inset-0">{data.title}</a>
+  </h3>
+  <p class="mt-1 text-muted">{data.summary}</p>
+  <p class="mt-3 text-sm text-muted">{data.tags.join(', ')}</p>
+</li>

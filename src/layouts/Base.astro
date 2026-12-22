@@ -1,14 +1,17 @@
 ---
 import '../styles/global.css';
+import ContactLinks from '../components/ContactLinks.astro';
+import { nav, site, url } from '../site';
 
 interface Props {
-  title: string;
+  /** Leave out on the home page. */
+  title?: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
+const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
 ---
 
 <!doctype html>
@@ -16,12 +19,44 @@ const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
   </head>
-  <body class="bg-page text-ink font-sans antialiased">
-    <slot />
+  <body class="flex min-h-dvh flex-col bg-page font-sans text-ink antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:p-4">Skip to content</a>
+    <header class="border-b border-line">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4">
+        <a href={url('/')} class="text-lg font-semibold">{site.name}</a>
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1">
+            {
+              nav.map(({ label, path }) => (
+                <li>
+                  <a
+                    href={url(path)}
+                    aria-current={isCurrent(path) ? 'page' : undefined}
+                    class="inline-block py-1 text-muted hover:text-ink aria-[current]:font-medium aria-[current]:text-accent"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap flex-1 py-12 sm:py-16">
+      {title && <h1 class="mb-8 text-3xl font-semibold tracking-tight">{title}</h1>}
+      <slot />
+    </main>
+    <footer class="border-t border-line">
+      <div class="wrap flex flex-wrap justify-between gap-4 py-6 text-sm">
+        <p class="text-muted">© {new Date().getFullYear()} {site.name}</p>
+        <ContactLinks />
+      </div>
+    </footer>
   </body>
 </html>
