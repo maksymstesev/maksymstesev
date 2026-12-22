@@ -1,6 +1,6 @@
 /** Details shared by every page. Anything left as null shows a placeholder. */
 export const site = {
-  name: 'Maks',
+  name: 'Maksym',
   tagline: 'Computer science student',
   github: 'https://github.com/maksymstesev',
   linkedin: null as string | null,
