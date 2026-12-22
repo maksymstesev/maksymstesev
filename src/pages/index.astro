@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import BlinkingUnderscore from '../components/BlinkingUnderscore.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import Panel from '../components/Panel.astro';
 import Placeholder from '../components/Placeholder.astro';
@@ -14,7 +15,9 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
 
 <Base description={`Projects, background and contact details for ${site.name}, a computer science student.`} footerLinks={false}>
   <section class="flex min-h-[min(84svh,860px)] flex-col justify-end pt-20 pb-[clamp(48px,8vh,96px)]">
-    <h1 class="title-xl">Hi, I'm {site.name}</h1>
+    <h1 class="title-xl">
+      Hi, I'm <span class="whitespace-nowrap">{site.name}<BlinkingUnderscore /></span>
+    </h1>
     <p class="lead mt-6 mb-3">
       I'm a computer science student. A sentence on what I like to build, and the internship I'm
       looking for, goes here.
