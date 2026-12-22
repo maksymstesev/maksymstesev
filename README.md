@@ -1,0 +1,24 @@
+# Personal website
+
+Built with [Astro](https://astro.build), TypeScript and [Tailwind CSS](https://tailwindcss.com).
+
+## Run it locally
+
+Needs Node 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run build` type-checks the code and builds the site into `dist/`.
+
+## Change the look
+
+Colors and fonts are set in `src/styles/global.css`.
+
+## Publishing
+
+Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml`.
+This needs a public repository (on GitHub's free plan) and, under Settings > Pages,
+the source set to **GitHub Actions**.

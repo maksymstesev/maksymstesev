@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* The site's look lives here: change these values to restyle every page. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #111318);
+  --ink: light-dark(#17191e, #eceef2);
+  --muted: light-dark(#5b616e, #a2a9b8);
+  --accent: light-dark(#2456d6, #8fb0ff);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: system-ui, sans-serif;
+}
