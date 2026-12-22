@@ -26,7 +26,8 @@ Colors and fonts are set in `src/styles/global.css`. The moving background is in
 ## Versions
 
 Versions count up in steps of 0.01 from 0.10, and 1.00 marks the finished site.
-Each one is listed in `CHANGELOG.md` and has a Git tag, such as `v0.10`.
+Each one is listed in `CHANGELOG.md` and named in its commit message.
+`package.json` needs three numbers, so 0.10 is written there as 0.10.0.
 
 ## Publishing
 
